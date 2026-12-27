@@ -8,7 +8,8 @@ import { apriVisore } from './lightbox.js';
 const TIPI = { A: ['Attenzione', 'pericolo'], I: ['Importante', 'cautela'], N: ['Nota', 'nota'], S: ['Smaltimento', 'cautela'] };
 const PRODOTTI = {
   'LOCK 1': 'frenafiletti debole, Loctite 222', 'LOCK 2': 'frenafiletti medio, Loctite 243 (o THREE BOND TB1324)', 'LOCK 3': 'frenafiletti forte, Loctite 270', 'LOCK 5': 'adesivo permanente, Loctite 648',
-  'GREASE A': 'SHELL Alvania R3', 'GREASE B': 'al bisolfuro di molibdeno, SHELL Retinax HDX2 o Gadius S2 V220 AD 2', 'GREASE C': 'SHELL Retinax LX2', 'GREASE D': 'protettivo, SHELL Retinax HD2', 'GREASE M': 'ROCOL Dry Moly Paste', 'SEAL A': 'sigillante, THREE BOND 1207B'
+  'GREASE A': 'SHELL Alvania R3', 'GREASE B': 'al bisolfuro di molibdeno, SHELL Retinax HDX2 o Gadius S2 V220 AD 2', 'GREASE C': 'SHELL Retinax LX2', 'GREASE D': 'protettivo, SHELL Retinax HD2', 'GREASE M': 'ROCOL Dry Moly Paste', 'SEAL A': 'sigillante, THREE BOND 1207B',
+  'Loctite 2701': 'frenafiletti forte', 'KLUBERPLUS S 06/100': 'emulsione lubrificante protettiva per gomma', 'Olio di ricino': 'lubrificante per elementi meccanici', 'Frenafiletti preapplicato': 'già presente sulla vite di ricambio'
 };
 
 // Numeri di riferimento delle figure e rimandi alle altre sezioni ("Titolo").
@@ -16,7 +17,8 @@ function formatta(testo) {
   return esc(testo)
     .replace(/(\d) (?=(?:V|A|Ah|C|Nm|mm|cm|km|km\/h|kg|g|bar|°C|cc|min|h|ms|litri|mesi|ore|gradi)(?![\wà-ù]))/g, '$1\u00a0')
     .replace(/&quot;(.+?)&quot;/g, (t, n) => { const v = voci.find(x => esc(x.titolo) === n); return v ? `<a href="#/m/${v.id}">${n}</a>` : `"${n}"`; })
-    .replace(/\((\d{1,2}|[A-Z])\)/g, '<span class="rif">$1</span>');
+    .replace(/(\d)-(\d)(?=-|\b)/g, '$1\u2011$2').replace(/(\u2011\d)-(?=\d)/g, '$1\u2011')
+    .replace(/\((\d{1,2}|[A-Z])\)([.,;:)]*)/g, (t, n, dopo) => `${dopo ? '<span class="insieme">' : ''}<span class="rif">${n}</span>${dopo ? `${dopo}</span>` : ''}`);
 }
 
 const avviso = ([k, t]) => { const [nome, c] = TIPI[k] || TIPI.N; return `<div class="avviso"><svg class="${c}" width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">${c === 'nota' ? '<circle cx="15" cy="15" r="13"/><path d="M15 13v9M15 7.5v2.6"/>' : '<path class="t" d="M15 2l14 25H1z"/><path d="M15 11v8M15 22v2.6"/>'}</svg><div><strong>${nome}</strong>${formatta(t)}</div></div>`; };

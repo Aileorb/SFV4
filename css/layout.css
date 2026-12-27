@@ -199,3 +199,7 @@ code { font-size: .92em; overflow-wrap: anywhere; }
 .titolo-interr { display: block; font-size: 22px; letter-spacing: -.022em; }
 #visore .freccia { display: inline-flex; align-items: center; gap: 6px; }
 #visore .freccia svg { stroke-width: 2.6; }
+.insieme, .badge b { white-space: nowrap; }
+.badge b { flex: none; }
+.badge { flex-wrap: wrap; row-gap: 3px; }
+.badge span { flex: 0 1 auto; min-width: 0; }
