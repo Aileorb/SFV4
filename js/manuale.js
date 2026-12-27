@@ -7,8 +7,9 @@ import { apriVisore } from './lightbox.js';
 
 const TIPI = { A: ['Attenzione', 'pericolo'], I: ['Importante', 'cautela'], N: ['Nota', 'nota'], S: ['Smaltimento', 'cautela'] };
 const PRODOTTI = {
-  'LOCK 1': 'frenafiletti debole, Loctite 222', 'LOCK 2': 'frenafiletti medio, Loctite 243 (o THREE BOND TB1324)', 'LOCK 3': 'frenafiletti forte, Loctite 270', 'LOCK 5': 'adesivo permanente, Loctite 648',
-  'GREASE A': 'SHELL Alvania R3', 'GREASE B': 'al bisolfuro di molibdeno, SHELL Retinax HDX2 o Gadius S2 V220 AD 2', 'GREASE C': 'SHELL Retinax LX2', 'GREASE D': 'protettivo, SHELL Retinax HD2', 'GREASE M': 'ROCOL Dry Moly Paste', 'SEAL A': 'sigillante, THREE BOND 1207B',
+  'LOCK 1': 'frenafiletti debole, Loctite 222', 'LOCK 2': 'frenafiletti medio, Loctite 243 (o THREE BOND TB1324)', 'LOCK 3': 'frenafiletti forte, Loctite 270', 'LOCK 5': 'adesivo permanente, Loctite 648', 'LOCK 7': 'adesivo istantaneo per gomma e plastica, Loctite 480', 'LOCK 12': 'adesivo istantaneo in gel, Loctite 454',
+  'GREASE A': 'SHELL Alvania R3', 'GREASE B': 'al bisolfuro di molibdeno, SHELL Retinax HDX2 o Gadius S2 V220 AD 2', 'GREASE C': 'SHELL Retinax LX2', 'GREASE D': 'protettivo, SHELL Retinax HD2', 'GREASE G': 'PANKL PLB07', 'GREASE H': 'KLÜBER STABURAGS NBU 30 PTM', 'GREASE I': 'grasso al rame, CUPRUM 320', 'GREASE L': 'FLUOROCARBON GEL 880', 'GREASE M': 'ROCOL Dry Moly Paste',
+  'Olio motore': 'SHELL Advance 4T Ultra', 'Lubrificante secco': 'polimerizza a contatto con l\'aria, Molykote D321R o M55 Plus', 'Alcol denaturato': 'per bagnare la gomma prima del montaggio', 'SEAL A': 'sigillante, THREE BOND 1207B',
   'Loctite 2701': 'frenafiletti forte', 'KLUBERPLUS S 06/100': 'emulsione lubrificante protettiva per gomma', 'Olio di ricino': 'lubrificante per elementi meccanici', 'Frenafiletti preapplicato': 'già presente sulla vite di ricambio'
 };
 
