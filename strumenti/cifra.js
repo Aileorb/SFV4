@@ -59,7 +59,7 @@ f.addEventListener('submit', async e => {
       scarica(new Blob([dati], { type: 'application/octet-stream' }), `${c.capitolo.id}.enc`);
       await new Promise(ok => setTimeout(ok, 400)); // alcuni browser bloccano i download ravvicinati
     }
-    mostra(`Fatto: ${plurale(capitoli.length, 'file scaricato', 'file scaricati')}. Se il browser chiede di consentire più download, accetta.`);
+    mostra(`Fatto: ${plurale(capitoli.length, 'file scaricato', 'file scaricati')}. Se il browser chiede di consentire più download, accetta. Controlla i nomi: se in fondo c'è un numero, per esempio 02-coppie (1).enc, toglilo prima di caricare.`);
     $('#poi').hidden = false; $('#poi').scrollIntoView({ block: 'nearest' });
   } catch (x) { mostra(x.message); }
   b.disabled = false; b.textContent = 'Cifra e scarica i file';

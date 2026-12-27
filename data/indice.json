@@ -26,10 +26,11 @@
    "id": "03-attrezzi",
    "titolo": "Attrezzi speciali",
    "pagine": "70–77",
+   "file": "03-attrezzi",
    "sezioni": [
-    ["attrezzi-attrezzi-motore", "Attrezzi motore", 70],
-    ["attrezzi-attrezzi-telaio", "Attrezzi telaio", 74],
-    ["attrezzi-diagnosi", "Diagnosi", 77]
+    ["attrezzi-motore", "Attrezzi motore", 70],
+    ["attrezzi-telaio", "Attrezzi telaio", 74],
+    ["attrezzi-diagnosi", "Attrezzi diagnosi", 77]
    ]
   },
   {
@@ -72,13 +73,16 @@
    "id": "05-carenature",
    "titolo": "Carenature",
    "pagine": "202–248",
+   "file": "05-carenature",
    "sezioni": [
-    ["carenature-specchi", "Specchi", 202],
-    ["carenature-carene-laterali", "Carene laterali", 204],
-    ["carenature-sella", "Sella", 230],
-    ["carenature-codone", "Codone", 234],
-    ["carenature-parafango-anteriore", "Parafango anteriore", 240],
-    ["carenature-parafango-posteriore", "Parafango posteriore", 245]
+    ["specchi", "Specchi", 202],
+    ["carene-smontaggio", "Carene laterali", 204],
+    ["carene-rimontaggio", "Carene laterali: rimontaggio", 214],
+    ["sella", "Sella", 230],
+    ["codone", "Codone", 234],
+    ["serratura-sella", "Serratura sella", 237],
+    ["parafango-ant", "Parafango anteriore", 240],
+    ["parafango-post", "Parafango posteriore", 245]
    ]
   },
   {
@@ -194,17 +198,24 @@
    "id": "11-codici-errore",
    "titolo": "Codici errore",
    "pagine": "1486–1500",
+   "file": "11-codici-errore",
    "sezioni": [
-    ["codici-errore-elenco-codici", "Elenco codici", 1486]
+    ["errori-abs", "Errori ABS", 1486],
+    ["errori-bbs", "Errori BBS", 1486],
+    ["errori-cruscotto", "Errori cruscotto", 1489],
+    ["errori-motore", "Errori motore", 1492],
+    ["errori-imu", "Errori IMU", 1499],
+    ["errori-sospensioni", "Errori sospensioni", 1499]
    ]
   },
   {
    "id": "12-check-list",
    "titolo": "Check-list",
    "pagine": "1501–1502",
+   "file": "12-check-list",
    "sezioni": [
-    ["check-list-manutenzione-programmata", "Manutenzione programmata", 1501],
-    ["check-list-consegna-al-cliente", "Consegna al cliente", 1502]
+    ["check-manutenzione", "Manutenzione programmata", 1501],
+    ["check-consegna", "Consegna al cliente", 1502]
    ]
   }
  ]

@@ -22,7 +22,7 @@ function formatta(testo) {
 }
 
 const avviso = ([k, t]) => { const [nome, c] = TIPI[k] || TIPI.N; return `<div class="avviso"><svg class="${c}" width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">${c === 'nota' ? '<circle cx="15" cy="15" r="13"/><path d="M15 13v9M15 7.5v2.6"/>' : '<path class="t" d="M15 2l14 25H1z"/><path d="M15 11v8M15 22v2.6"/>'}</svg><div><strong>${nome}</strong>${formatta(t)}</div></div>`; };
-const tabella = r => `<div class="tab-scorri"><table class="dati"><thead><tr>${r[0].map(c => `<th scope="col">${formatta(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x => `<tr>${x.map(c => `<td>${formatta(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tabella = r => `<div class="tab-scorri"><table class="dati${r[0].length > 4 ? ' fitta' : ''}"><thead><tr>${r[0].map(c => `<th scope="col">${formatta(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x => `<tr>${x.map(c => `<td>${formatta(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 function passo(p, n, sp, figura) {
   const c = p.coppia;
@@ -58,7 +58,7 @@ export async function mostraSezione(main, id) {
     if (!s) throw new Error('Questa sezione è nell\'indice ma non nel capitolo cifrato: ricarica il file aggiornato.');
     const figure = [], aggiungi = f => { figure.push({ src: immagine(f.file, file), titolo: `${s.titolo}, figura p. ${f.pagina}`, etichetta: `p. ${f.pagina}`, atteso: `./img/${f.file}`, nota: f.nota }); return figure.length - 1; };
     const sp = !!s.modello?.sp;
-    main.innerHTML = `<article class="pagina">
+    main.innerHTML = `<article class="pagina" data-pagina="${esc(cap.id)}">
       <header class="intestazione"><p class="tenue piccolo">${esc(cap.titolo)} · manuale pp. ${esc(s.pagine)}</p><h1>${esc(s.titolo)}</h1>
         ${s.fatti.length ? `<div class="riga scorri">${s.fatti.map(f => `<span class="fatto">${esc(f)}</span>`).join('')}</div>` : ''}
         <div class="riga">${registra(s.tipo, s.titolo)}</div>

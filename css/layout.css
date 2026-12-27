@@ -203,3 +203,10 @@ code { font-size: .92em; overflow-wrap: anywhere; }
 .badge b { flex: none; }
 .badge { flex-wrap: wrap; row-gap: 3px; }
 .badge span { flex: 0 1 auto; min-width: 0; }
+[data-pagina="03-attrezzi"] .figura img { object-fit: contain; padding: 6px 6px 22px; }
+@media (max-width: 520px) {
+  .dati.fitta { font-size: 14px; width: 100%; }
+  .dati.fitta th { font-size: 12px; }
+  .dati.fitta th, .dati.fitta td { padding-right: 7px; }
+  .dati.fitta th:last-child, .dati.fitta td:last-child { padding-right: 0; }
+}
