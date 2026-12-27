@@ -1,5 +1,5 @@
 // Visualizzatore a schermo intero con zoom (pulsanti, rotella, pizzico, doppio tocco) e trascinamento.
-import { esc, $ } from './util.js';
+import { esc, $, icona } from './util.js';
 
 const MASSIMO = 8;
 let chiudiAttuale = null;
@@ -13,7 +13,7 @@ export function apriVisore(lista, inizio = 0) {
   v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Visualizzatore immagini');
   v.innerHTML = `<div class="alto"><div><strong class="titolo"></strong><small class="posizione"></small></div><button class="chiudi">Chiudi</button></div>
     <div class="piano"></div>
-    <div class="basso"><button data-a="prec">Prec.</button><button data-a="meno" class="segno" aria-label="Riduci">−</button><output aria-live="off"></output><button data-a="piu" class="segno" aria-label="Ingrandisci">+</button><button data-a="succ">Succ.</button><button data-a="adatta">Adatta</button><button data-a="cento">100%</button></div>`;
+    <div class="basso"><button data-a="prec" class="freccia">${icona('M15 5l-7 7 7 7', 20)}Prec.</button><button data-a="meno" class="segno" aria-label="Riduci">−</button><output aria-live="off"></output><button data-a="piu" class="segno" aria-label="Ingrandisci">+</button><button data-a="succ" class="freccia">Succ.${icona('M9 5l7 7-7 7', 20)}</button><button data-a="adatta">Adatta</button><button data-a="cento">100%</button></div>`;
   const piano = $('.piano', v), cifra = $('output', v);
 
   const applica = () => {

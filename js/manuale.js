@@ -1,5 +1,5 @@
 // Vista delle procedure e indice del manuale.
-import { esc, $, $$ } from './util.js';
+import { esc, $, $$, icona } from './util.js';
 import { indice, voci, voce, capitolo, immagine } from './contenuti.js';
 import { badge } from './coppie.js';
 import { conSblocco } from './sblocco.js';
@@ -14,11 +14,12 @@ const PRODOTTI = {
 // Numeri di riferimento delle figure e rimandi alle altre sezioni ("Titolo").
 function formatta(testo) {
   return esc(testo)
+    .replace(/(\d) (?=(?:V|A|Ah|C|Nm|mm|cm|km|km\/h|kg|g|bar|°C|cc|min|h|ms|litri|mesi|ore|gradi)(?![\wà-ù]))/g, '$1\u00a0')
     .replace(/&quot;(.+?)&quot;/g, (t, n) => { const v = voci.find(x => esc(x.titolo) === n); return v ? `<a href="#/m/${v.id}">${n}</a>` : `"${n}"`; })
     .replace(/\((\d{1,2}|[A-Z])\)/g, '<span class="rif">$1</span>');
 }
 
-const avviso = ([k, t]) => { const [nome, c] = TIPI[k] || TIPI.N; return `<div class="avviso${t.length > 170 ? ' largo' : ''}"><svg class="${c}" width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">${c === 'nota' ? '<circle cx="15" cy="15" r="13"/><path d="M15 13v9M15 7.5v2.6"/>' : '<path class="t" d="M15 2l14 25H1z"/><path d="M15 11v8M15 22v2.6"/>'}</svg><div><strong>${nome}</strong>${formatta(t)}</div></div>`; };
+const avviso = ([k, t]) => { const [nome, c] = TIPI[k] || TIPI.N; return `<div class="avviso"><svg class="${c}" width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">${c === 'nota' ? '<circle cx="15" cy="15" r="13"/><path d="M15 13v9M15 7.5v2.6"/>' : '<path class="t" d="M15 2l14 25H1z"/><path d="M15 11v8M15 22v2.6"/>'}</svg><div><strong>${nome}</strong>${formatta(t)}</div></div>`; };
 const tabella = r => `<div class="tab-scorri"><table class="dati"><thead><tr>${r[0].map(c => `<th scope="col">${formatta(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x => `<tr>${x.map(c => `<td>${formatta(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 function passo(p, n, sp, figura) {
@@ -37,7 +38,7 @@ export const htmlFigura = (f, i) => `<button class="figura" data-figura="${i}" a
 
 const vicine = id => {
   const i = voci.findIndex(v => v.id === id), a = voci[(i - 1 + voci.length) % voci.length], b = voci[(i + 1) % voci.length];
-  return `<nav class="vicine" aria-label="Sezioni vicine"><a href="#/m/${a.id}" rel="prev"><small>Sezione precedente</small>${esc(a.titolo)}</a><a href="#/m/${b.id}" rel="next"><small>Sezione successiva</small>${esc(b.titolo)}</a></nav>`;
+  return `<nav class="vicine" aria-label="Sezioni vicine"><a href="#/m/${a.id}" rel="prev">${icona('M15 5l-7 7 7 7', 26)}<span><small>Sezione precedente</small>${esc(a.titolo)}</span></a><a href="#/m/${b.id}" rel="next"><span><small>Sezione successiva</small>${esc(b.titolo)}</span>${icona('M9 5l7 7-7 7', 26)}</a></nav>`;
 };
 const registra = (tipo, titolo) => `<a class="btn rosso" href="#/interventi/nuovo?tipo=${encodeURIComponent(tipo)}&titolo=${encodeURIComponent(titolo)}">Registra intervento</a>`;
 
