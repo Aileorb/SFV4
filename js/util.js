@@ -45,3 +45,11 @@ export function chiedi(titolo, testo, pulsanti) {
   d.showModal();
   return new Promise(ok => d.addEventListener('close', () => ok(d.returnValue), { once: true }));
 }
+
+// Tiene insieme numeri, intervalli e unità ("12,8 V", "0,10–0,15 mm", "M10 × 105"): non si spezzano a fine riga.
+const UNITA = 'giri\\/min|giri|giorni|litri|mesi|anni|ore|gradi|km\\/h|km|kgf·m|kg|Nm|mm²|mm|cm|cc|cm³|CV|kW|W|LU|Ω|bar|Ah|°C|min|ms|ml|V|A|C|N|m|g|h|l|s|%|°';
+const INSIEME = new RegExp(`(?<![\\wà-ù#.,/&-])(?:(?:pp?\\. )\\d+(?:[–-]\\d+)?|(?:± ?)?M?\\d[\\d.,]*(?<![.,])°?(?: ?[–±×÷+] ?\\d[\\d.,]*(?<![.,]))*(?: ?(?:${UNITA})(?![\\wà-ù]))?)`, 'g');
+export const unisci = html => String(html).split(/(<[^>]+>)/).map((t, i) => i % 2 ? t : t
+  .replace(/(\d)-(?=\d)/g, '$1\u2011')
+  .replace(INSIEME, x => /[^\d.,M]/.test(x) ? `<span class="insieme">${x}</span>` : x)).join('');
+export const uniti = v => unisci(esc(v));

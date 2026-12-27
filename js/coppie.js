@@ -1,5 +1,5 @@
 // Badge, conversioni e tabella delle coppie di serraggio.
-import { esc, $, contiene, parole, plurale } from './util.js';
+import { esc, uniti, $, contiene, parole, plurale } from './util.js';
 import { capitolo } from './contenuti.js';
 import { stato } from './stato.js';
 import { conSblocco } from './sblocco.js';
@@ -18,7 +18,7 @@ export function badge(c, soloSp, conFiletto = true) {
   const s = soloSp && (c.stato || 'man') === 'man' ? 'sp' : c.stato || 'man';
   const campo = c.campo ? (c.campo.startsWith('±') ? c.campo : converti(c.campo)) : '';
   const sotto = [campo, conFiletto ? c.filetto : ''].filter(Boolean).join(' · ');
-  return `<div class="badge ${s}"><b>${esc(valore(c))}</b><span><i>${ETICHETTE[s]}</i>${esc(sotto)}</span></div>`;
+  return `<div class="badge ${s}"><b>${esc(valore(c))}</b><span><i>${ETICHETTE[s]}</i>${uniti(sotto)}</span></div>`;
 }
 
 const FILTRI = { Tutte: () => true, Manuale: c => c.stato === 'man' && !c.sp, 'Da verificare': c => c.stato === 'std' || c.stato === 'nd', Discordanti: c => c.stato === 'dis', 'Solo SP': c => c.sp };
@@ -50,7 +50,7 @@ export async function mostraCoppie(main) {
       const righe = coppie.filter(c => (scelta.gruppo === 'Tutti' || c.gruppo === scelta.gruppo) && FILTRI[scelta.filtro](c) && contiene(testoCoppia(c), p));
       $('#conta').textContent = righe.length ? `${plurale(righe.length, 'coppia', 'coppie')} su ${coppie.length}` : 'Nessuna coppia trovata: togli un filtro o prova un altro termine.';
       $('.coppie').hidden = !righe.length;
-      $('.coppie tbody').innerHTML = righe.map(c => `<tr><th scope="row">${esc(c.vite)}${c.asterisco ? ' *' : ''}<small>${esc(c.insieme)} · p. ${esc(c.pagina)}${c.quantita ? ` · q.tà ${esc(c.quantita)}` : ''}</small></th><td>${esc(c.filetto)}</td><td>${badge(c, c.sp, false)}</td><td>${esc(c.nota)}</td></tr>`).join('');
+      $('.coppie tbody').innerHTML = righe.map(c => `<tr><th scope="row">${esc(c.vite)}${c.asterisco ? ' *' : ''}<small>${esc(c.insieme)} · p. ${esc(c.pagina)}${c.quantita ? ` · q.tà ${esc(c.quantita)}` : ''}</small></th><td>${esc(c.filetto)}</td><td>${badge(c, c.sp, false)}</td><td>${uniti(c.nota)}</td></tr>`).join('');
     };
     campo.addEventListener('input', () => { scelta.testo = campo.value; disegna(); });
     main.firstElementChild.addEventListener('click', e => {

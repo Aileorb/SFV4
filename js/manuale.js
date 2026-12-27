@@ -1,5 +1,5 @@
 // Vista delle procedure e indice del manuale.
-import { esc, $, $$, icona } from './util.js';
+import { esc, $, $$, icona, uniti, unisci } from './util.js';
 import { indice, voci, voce, capitolo, immagine } from './contenuti.js';
 import { badge } from './coppie.js';
 import { conSblocco } from './sblocco.js';
@@ -15,15 +15,22 @@ const PRODOTTI = {
 
 // Numeri di riferimento delle figure e rimandi alle altre sezioni ("Titolo").
 function formatta(testo) {
-  return esc(testo)
-    .replace(/(\d) (?=(?:V|A|Ah|C|Nm|mm|cm|km|km\/h|kg|g|bar|°C|cc|min|h|ms|litri|mesi|ore|gradi)(?![\wà-ù]))/g, '$1\u00a0')
-    .replace(/&quot;(.+?)&quot;/g, (t, n) => { const v = voci.find(x => esc(x.titolo) === n); return v ? `<a href="#/m/${v.id}">${n}</a>` : `"${n}"`; })
-    .replace(/(\d)-(\d)(?=-|\b)/g, '$1\u2011$2').replace(/(\u2011\d)-(?=\d)/g, '$1\u2011')
-    .replace(/\((\d{1,2}|[A-Z])\)([.,;:)]*)/g, (t, n, dopo) => `${dopo ? '<span class="insieme">' : ''}<span class="rif">${n}</span>${dopo ? `${dopo}</span>` : ''}`);
+  return unisci(esc(testo)
+    .replace(/&quot;(.+?)&quot;/g, (t, n) => { const v = voci.find(x => esc(x.titolo) === n) || voci.find(x => esc(x.titolo).startsWith(`${n}:`)); return v && location.hash !== `#/m/${v.id}` ? `<a href="#/m/${v.id}">${n}</a>` : `"${n}"`; })
+    .replace(/\((\d{1,2}|[A-Z])\)([.,;:)]*)/g, (t, n, dopo) => `${dopo ? '<span class="insieme">' : ''}<span class="rif">${n}</span>${dopo ? `${dopo}</span>` : ''}`));
 }
 
 const avviso = ([k, t]) => { const [nome, c] = TIPI[k] || TIPI.N; return `<div class="avviso"><svg class="${c}" width="28" height="28" viewBox="0 0 30 30" aria-hidden="true">${c === 'nota' ? '<circle cx="15" cy="15" r="13"/><path d="M15 13v9M15 7.5v2.6"/>' : '<path class="t" d="M15 2l14 25H1z"/><path d="M15 11v8M15 22v2.6"/>'}</svg><div><strong>${nome}</strong>${formatta(t)}</div></div>`; };
-const tabella = r => `<div class="tab-scorri"><table class="dati${r[0].length > 4 ? ' fitta' : ''}"><thead><tr>${r[0].map(c => `<th scope="col">${formatta(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x => `<tr>${x.map(c => `<td>${formatta(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tabella = r => `<div class="tab-scorri"><table class="dati${r[0].length > 3 ? ' fitta' : ''}"><thead><tr>${r[0].map(c => `<th scope="col">${formatta(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x => `<tr>${x.map(c => `<td>${formatta(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+// Se una tabella non sta nello schermo riduce un poco il carattere; sotto 11,5 px si scorre di lato.
+function adatta(main) {
+  for (const t of main.querySelectorAll('.tab-scorri')) {
+    const d = t.firstElementChild; d.style.fontSize = '';
+    for (let c = parseFloat(getComputedStyle(d).fontSize); t.scrollWidth > t.clientWidth && c > 11.5;) d.style.fontSize = `${c -= 0.5}px`;
+  }
+}
+addEventListener('resize', () => adatta(document));
 
 function passo(p, n, sp, figura) {
   const c = p.coppia;
@@ -31,8 +38,8 @@ function passo(p, n, sp, figura) {
     <p class="testo">${formatta(p.testo)}</p>
     ${p.elenco ? `<ul>${p.elenco.map(x => `<li>${formatta(x)}</li>`).join('')}</ul>` : ''}
     ${p.tabella ? tabella(p.tabella) : ''}
-    ${p.prodotto ? `<div class="prodotto"><strong>${esc(p.prodotto)}</strong> ${esc(PRODOTTI[p.prodotto] || '')}${p.prodottoNota ? `<br>${esc(p.prodottoNota)}` : ''}</div>` : ''}
-    ${c ? `${badge(c, sp)}<p class="fonte">${esc(c.fonte)}</p>` : ''}
+    ${p.prodotto ? `<div class="prodotto"><strong>${esc(p.prodotto)}</strong> ${esc(PRODOTTI[p.prodotto] || '')}${p.prodottoNota ? `<br>${uniti(p.prodottoNota)}` : ''}</div>` : ''}
+    ${c ? `${badge(c, sp)}<p class="fonte">${uniti(c.fonte)}</p>` : ''}
     ${(p.avvisi || []).map(avviso).join('')}
   </div>${p.figure ? `<div class="figure">${p.figure.map(figura).join('')}</div>` : ''}</li>`;
 }
@@ -60,18 +67,19 @@ export async function mostraSezione(main, id) {
     const figure = [], aggiungi = f => { figure.push({ src: immagine(f.file, file), titolo: `${s.titolo}, figura p. ${f.pagina}`, etichetta: `p. ${f.pagina}`, atteso: `./img/${f.file}`, nota: f.nota }); return figure.length - 1; };
     const sp = !!s.modello?.sp;
     main.innerHTML = `<article class="pagina" data-pagina="${esc(cap.id)}">
-      <header class="intestazione"><p class="tenue piccolo">${esc(cap.titolo)} · manuale pp. ${esc(s.pagine)}</p><h1>${esc(s.titolo)}</h1>
-        ${s.fatti.length ? `<div class="riga scorri">${s.fatti.map(f => `<span class="fatto">${esc(f)}</span>`).join('')}</div>` : ''}
+      <header class="intestazione"><p class="tenue piccolo">${esc(cap.titolo)} · manuale pp. ${uniti(s.pagine)}</p><h1>${esc(s.titolo)}</h1>
+        ${s.fatti.length ? `<div class="riga">${s.fatti.map(f => `<span class="fatto">${uniti(f)}</span>`).join('')}</div>` : ''}
         <div class="riga">${registra(s.tipo, s.titolo)}</div>
         ${s.gruppi.length > 1 ? `<div class="riga scorri" role="group" aria-label="Indice della sezione"><span class="tenue">Vai a</span>${s.gruppi.map((g, i) => `<button class="chip" data-vai="${i}">${esc(g.titolo)}</button>`).join('')}</div>` : ''}
       </header>
-      <p class="nota-modello ${sp ? 'sp' : ''}"><strong>${sp ? 'Solo SP.' : 'Manuale della SP 2022.'}</strong> ${esc(s.modello?.testo || 'Prima di usare questi valori sulla tua V4 2023, confrontali con la documentazione del tuo anno modello.')}</p>
+      <p class="nota-modello ${sp ? 'sp' : ''}"><strong>${sp ? 'Solo SP.' : 'Manuale della SP 2022.'}</strong> ${uniti(s.modello?.testo || 'Prima di usare questi valori sulla tua V4 2023, confrontali con la documentazione del tuo anno modello.')}</p>
       ${s.avvisi.length ? `<div class="avvisi">${s.avvisi.map(avviso).join('')}</div>` : ''}
-      ${s.gruppi.map((g, i) => `<section class="intestazione" data-gruppo="${i}"><h2>${esc(g.titolo)}</h2><ol class="gruppo">${g.passi.map((p, n) => passo(p, n + 1, sp, f => { const k = aggiungi(f); return htmlFigura(figure[k], k); })).join('')}</ol></section>`).join('')}
+      ${s.gruppi.map((g, i) => `<section class="intestazione" data-gruppo="${i}"><h2>${uniti(g.titolo)}</h2><ol class="gruppo">${g.passi.map((p, n) => passo(p, n + 1, sp, f => { const k = aggiungi(f); return htmlFigura(figure[k], k); })).join('')}</ol></section>`).join('')}
       ${s.tavola ? (() => { const k = aggiungi(s.tavola); return `<button class="tavola" data-figura="${k}" aria-label="Apri lo schema elettrico a schermo intero"><img src="${esc(figure[k].src)}" alt="Schema elettrico" data-ripiego="File atteso: ${esc(figure[k].atteso)}"></button><div class="riga"><button class="btn pieno" data-figura="${k}">Apri e ingrandisci</button></div>`; })() : ''}
       ${s.legenda ? `<section class="intestazione"><h2>Legenda</h2><input id="filtro-legenda" type="search" placeholder="Cerca un componente o un numero" aria-label="Cerca nella legenda"><ul class="legenda">${s.legenda.map(([n, t]) => `<li><span class="rif">${esc(n)}</span>${esc(t)}</li>`).join('')}</ul></section>` : ''}
       ${s.colori ? `<section class="intestazione"><h2>Colori dei fili</h2><ul class="legenda">${s.colori.map(([n, t]) => `<li><span class="rif">${esc(n)}</span>${esc(t)}</li>`).join('')}</ul></section>` : ''}
       ${vicine(id)}</article>`;
+    adatta(main); document.fonts?.ready.then(() => adatta(main));
     main.firstElementChild.addEventListener('click', e => {
       const f = e.target.closest('[data-figura]'), g = e.target.closest('[data-vai]');
       if (f) apriVisore(figure, +f.dataset.figura);
