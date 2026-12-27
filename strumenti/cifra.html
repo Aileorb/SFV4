@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it" data-tema="scuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Cifra i capitoli · Streetfighter V4</title>
+<script src="../js/tema.js"></script>
+<link rel="stylesheet" href="../css/tema.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+<form class="pagina stretta" id="cifra" novalidate>
+  <header class="intestazione"><h1>Cifra i capitoli</h1><p class="tenue">Da fare su un computer. Tutto avviene in questa pagina: né i contenuti né la password vengono inviati a qualcuno.</p></header>
+  <section class="scheda"><h2>1. Scegli i contenuti</h2><p>Seleziona la cartella <code>contenuti</code>, dopo aver estratto lo zip. Va bene anche la cartella di un solo capitolo.</p>
+    <div class="riga"><label class="btn pieno">Scegli la cartella<input class="nascosto-visivo" type="file" id="cartella" webkitdirectory multiple></label></div>
+    <ul class="fatte" id="trovati"></ul></section>
+  <section class="scheda"><h2>2. Scegli la password</h2><p>I file cifrati saranno scaricabili da chiunque: la password è l'unica protezione. Usa quattro o più parole a caso, diverse da quelle di altri siti, e salvala nel tuo gestore di password. Se la perdi, dovrai cifrare di nuovo i contenuti originali.</p>
+    <input type="text" name="username" value="SFV4" autocomplete="username" hidden>
+    <div class="due"><label class="campo">Password<input type="password" name="p1" autocomplete="new-password"></label><label class="campo">Ripeti la password<input type="password" name="p2" autocomplete="new-password"></label></div>
+    <label class="spunta"><input type="checkbox" id="vedi">Mostra la password</label></section>
+  <p class="nota-modello" role="alert" id="esito" hidden></p>
+  <button class="btn rosso grande" id="vai">Cifra e scarica i file</button>
+  <section class="scheda" id="poi" hidden><h2>3. Carica i file su GitHub</h2><p>Trascina i file <code>.enc</code> appena scaricati nella pagina di caricamento e premi "Commit changes".</p>
+    <div class="riga"><a class="btn pieno" id="carica" target="_blank" rel="noopener noreferrer" href="https://github.com/Aileorb/SFV4/upload/main/data/capitoli">Apri la pagina di caricamento</a><a class="btn" href="../index.html">Torna al manuale</a></div>
+    <p class="tenue piccolo">Non caricare mai la cartella <code>contenuti</code>: è il manuale in chiaro. Il sito si aggiorna in un paio di minuti.</p></section>
+</form>
+</main>
+<script type="module" src="./cifra.js"></script>
+</body>
+</html>

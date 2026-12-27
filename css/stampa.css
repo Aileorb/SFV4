@@ -1,0 +1,10 @@
+/* Usato solo in stampa. */
+@page { margin: 16mm; }
+:root, :root[data-tema] { color-scheme: light; --sfondo: #fff; --scheda: #fff; --rilievo: #fff; --testo: #000; --tenue: #444; --linea: #999; }
+body { display: block; height: auto; overflow: visible; font-size: 11pt; background: #fff; }
+.barra, .menu, .velo, .schede-basse, .vicine, #avviso, #visore, .no-stampa { display: none !important; }
+.corpo { display: block; } main { overflow: visible; }
+.pagina { max-width: none; padding: 0; gap: 14pt; }
+.libretto article, .passo, .coppie tr { break-inside: avoid; }
+.gruppo, .scheda { padding: 0; border-radius: 0; }
+.badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; }

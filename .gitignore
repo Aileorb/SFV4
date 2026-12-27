@@ -1,0 +1,19 @@
+# Manuale in chiaro: non va MAI pubblicato
+contenuti/
+contenuti*.zip
+capitolo.json
+*.pdf
+
+# Dati personali
+sfv4-backup-*.json
+*.token
+.env*
+
+# Sistema ed editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+*.log

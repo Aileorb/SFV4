@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it" data-tema="scuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151517">
+<meta name="description" content="Manuale officina e libretto tagliandi per Streetfighter V4.">
+<title>Manuale officina Streetfighter V4</title>
+<script src="./js/tema.js"></script>
+<link rel="stylesheet" href="./css/tema.css">
+<link rel="stylesheet" href="./css/layout.css">
+<link rel="stylesheet" href="./css/stampa.css" media="print">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./img/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./img/icona-180.png">
+</head>
+<body>
+<header class="barra">
+  <button class="btn tondo solo-mobile" id="apri-menu" aria-label="Apri il menu delle sezioni" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="marchio" href="#/manuale"><strong>Streetfighter V4</strong><span>Manuale officina e libretto</span></a>
+  <div class="cerca" role="search">
+    <label class="nascosto-visivo" for="ricerca">Cerca nel manuale</label>
+    <input id="ricerca" type="search" placeholder="Cerca: filtro olio, gioco valvole, M8" autocomplete="off" enterkeyhint="search">
+    <div class="risultati" id="risultati" hidden></div>
+  </div>
+  <div class="segmenti solo-grande" id="unita" role="group" aria-label="Unità di misura delle coppie"></div>
+  <button class="btn solo-mobile" id="unita-mobile" aria-label="Cambia unità di misura"></button>
+  <button class="btn tondo" id="cambia-tema" aria-label="Cambia tema chiaro o scuro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</header>
+<div class="corpo">
+  <nav class="menu" id="menu" aria-label="Sezioni del manuale"></nav>
+  <button class="velo" id="velo" aria-label="Chiudi il menu"></button>
+  <main id="contenuto" tabindex="-1"><noscript><div class="pagina"><p>Per usare il manuale serve JavaScript.</p></div></noscript></main>
+</div>
+<nav class="schede-basse" id="schede" aria-label="Sezioni principali"></nav>
+<div id="avviso" role="status" aria-live="polite"></div>
+<dialog id="finestra"></dialog>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

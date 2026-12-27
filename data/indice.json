@@ -1,0 +1,190 @@
+{
+ "moto": "Ducati Streetfighter V4 2023",
+ "manuale": "Streetfighter V4 SP 2022 (1502 pagine)",
+ "sale": "fe3083d440096d7dbd829caf22742e67",
+ "capitoli": [
+  {
+   "id": "01-generale",
+   "titolo": "Generale",
+   "pagine": "2–52",
+   "sezioni": [
+    ["generale-simboli-e-prodotti", "Simboli e prodotti", 2],
+    ["generale-norme-di-sicurezza", "Norme di sicurezza", 18],
+    ["generale-dati-di-identificazione", "Dati di identificazione", 21],
+    ["generale-caratteristiche-tecniche", "Caratteristiche tecniche", 24],
+    ["generale-dimensioni", "Dimensioni", 50]
+   ]
+  },
+  {
+   "id": "02-coppie",
+   "titolo": "Coppie di serraggio",
+   "pagine": "53–69",
+   "file": "02-coppie",
+   "sezioni": []
+  },
+  {
+   "id": "03-attrezzi",
+   "titolo": "Attrezzi speciali",
+   "pagine": "70–77",
+   "sezioni": [
+    ["attrezzi-attrezzi-motore", "Attrezzi motore", 70],
+    ["attrezzi-attrezzi-telaio", "Attrezzi telaio", 74],
+    ["attrezzi-diagnosi", "Diagnosi", 77]
+   ]
+  },
+  {
+   "id": "04-manutenzione",
+   "titolo": "Manutenzione",
+   "pagine": "78–201",
+   "file": "04-manutenzione",
+   "sezioni": [
+    ["preconsegna", "Preconsegna: controlli", 78],
+    ["specchi-contrappesi", "Specchi, contrappesi e ali", 79],
+    ["batteria-montaggio", "Batteria: prima messa in servizio", 81],
+    ["transport-mode", "Transport Mode", 85],
+    ["data-ora-unita", "Data, ora e unità di misura", 86],
+    ["piano", "Piano di manutenzione", 94],
+    ["livello-olio", "Livello olio motore", 101],
+    ["olio", "Cambio olio motore e filtro", 103],
+    ["filtro-aspirazione", "Filtro a rete di aspirazione olio", 108],
+    ["gioco-valvole", "Gioco valvole", 114],
+    ["candele", "Candele", 121],
+    ["filtri-aria", "Filtri aria", 127],
+    ["refrigerante", "Liquido refrigerante", 130],
+    ["freno-ant", "Liquido freno anteriore", 137],
+    ["freno", "Liquido freno posteriore", 141],
+    ["frizione", "Liquido frizione", 145],
+    ["sterzo", "Cuscinetti di sterzo", 148],
+    ["catena", "Catena: controllo e tensione", 151],
+    ["catena-sostituzione", "Catena: sostituzione", 158],
+    ["catena-faq", "Catena: domande frequenti", 164],
+    ["pastiglie-ant", "Pastiglie freno anteriori", 166],
+    ["pastiglie-post", "Pastiglie freno posteriori", 172],
+    ["leve", "Leve frizione e freno anteriore", 176],
+    ["pedali", "Pedane, cambio e pedale freno", 178],
+    ["forcella", "Forcella: regolazione", 181],
+    ["ammortizzatore", "Ammortizzatore: regolazione", 182],
+    ["ruota-fonica", "Disco posteriore e ruota fonica", 183],
+    ["sigillante", "Pulizia superfici e sigillante", 197]
+   ]
+  },
+  {
+   "id": "05-carenature",
+   "titolo": "Carenature",
+   "pagine": "202–248",
+   "sezioni": [
+    ["carenature-specchi", "Specchi", 202],
+    ["carenature-carene-laterali", "Carene laterali", 204],
+    ["carenature-sella", "Sella", 230],
+    ["carenature-codone", "Codone", 234],
+    ["carenature-parafango-anteriore", "Parafango anteriore", 240],
+    ["carenature-parafango-posteriore", "Parafango posteriore", 245]
+   ]
+  },
+  {
+   "id": "06-impianto-elettrico",
+   "titolo": "Impianto elettrico",
+   "pagine": "249–446",
+   "sezioni": [
+    ["impianto-elettrico-fusibili", "Fusibili", 253],
+    ["impianto-elettrico-percorso-cablaggi", "Percorso cablaggi", 255],
+    ["impianto-elettrico-batteria", "Batteria", 352],
+    ["impianto-elettrico-generatore", "Generatore", 360],
+    ["impianto-elettrico-regolatore", "Regolatore", 361],
+    ["impianto-elettrico-avviamento", "Avviamento", 365],
+    ["impianto-elettrico-faro", "Faro", 370],
+    ["impianto-elettrico-fanale", "Fanale", 385],
+    ["impianto-elettrico-sensori", "Sensori", 391],
+    ["impianto-elettrico-centralina", "Centralina", 417],
+    ["impianto-elettrico-cruscotto", "Cruscotto", 431],
+    ["impianto-elettrico-immobilizer-e-chiavi", "Immobilizer e chiavi", 443]
+   ]
+  },
+  {
+   "id": "07-ciclistica",
+   "titolo": "Ciclistica",
+   "pagine": "447–814",
+   "sezioni": [
+    ["ciclistica-ruota-anteriore", "Ruota anteriore", 447],
+    ["ciclistica-ruota-posteriore", "Ruota posteriore", 470],
+    ["ciclistica-freni", "Freni", 480],
+    ["ciclistica-abs", "ABS", 530],
+    ["ciclistica-manubrio", "Manubrio", 567],
+    ["ciclistica-comando-gas", "Comando gas", 577],
+    ["ciclistica-pompa-frizione", "Pompa frizione", 581],
+    ["ciclistica-ammortizzatore-di-sterzo", "Ammortizzatore di sterzo", 588],
+    ["ciclistica-comando-cambio", "Comando cambio", 591],
+    ["ciclistica-forcella-revisione", "Forcella, revisione", 615],
+    ["ciclistica-sospensione-posteriore", "Sospensione posteriore", 671],
+    ["ciclistica-forcellone", "Forcellone", 699],
+    ["ciclistica-trasmissione-finale", "Trasmissione finale", 720],
+    ["ciclistica-pedane", "Pedane", 737],
+    ["ciclistica-cavalletto", "Cavalletto", 765],
+    ["ciclistica-telaio", "Telaio", 772]
+   ]
+  },
+  {
+   "id": "08-alimentazione-scarico",
+   "titolo": "Alimentazione e scarico",
+   "pagine": "815–905",
+   "sezioni": [
+    ["alimentazione-scarico-serbatoio", "Serbatoio", 815],
+    ["alimentazione-scarico-corpo-farfallato", "Corpo farfallato", 831],
+    ["alimentazione-scarico-aria-secondaria", "Aria secondaria", 871],
+    ["alimentazione-scarico-silenziatore", "Silenziatore", 881],
+    ["alimentazione-scarico-impianto-di-scarico", "Impianto di scarico", 884],
+    ["alimentazione-scarico-canister", "Canister", 896]
+   ]
+  },
+  {
+   "id": "10-motore",
+   "titolo": "Motore",
+   "pagine": "906–1483",
+   "sezioni": [
+    ["motore-raffreddamento", "Raffreddamento", 906],
+    ["motore-stacco-motore", "Stacco motore", 943],
+    ["motore-riattacco-motore", "Riattacco motore", 1028],
+    ["motore-volano", "Volano", 1139],
+    ["motore-frizione", "Frizione", 1155],
+    ["motore-pompa-acqua", "Pompa acqua", 1211],
+    ["motore-pompa-olio", "Pompa olio", 1220],
+    ["motore-coppa-olio", "Coppa olio", 1239],
+    ["motore-registro-gioco-valvole", "Registro gioco valvole", 1249],
+    ["motore-distribuzione", "Distribuzione", 1258],
+    ["motore-alberi-a-camme", "Alberi a camme", 1260],
+    ["motore-teste", "Teste", 1313],
+    ["motore-valvole", "Valvole", 1350],
+    ["motore-cilindri-e-pistoni", "Cilindri e pistoni", 1370],
+    ["motore-basamento", "Basamento", 1375],
+    ["motore-bielle", "Bielle", 1419],
+    ["motore-cambio", "Cambio", 1447]
+   ]
+  },
+  {
+   "id": "09-schema-elettrico",
+   "titolo": "Schema elettrico",
+   "pagine": "1484–1485",
+   "file": "09-schema-elettrico",
+   "sezioni": [
+    ["schema", "Schema elettrico", 1484]
+   ]
+  },
+  {
+   "id": "11-codici-errore",
+   "titolo": "Codici errore",
+   "pagine": "1486–1500",
+   "sezioni": [
+    ["codici-errore-elenco-codici", "Elenco codici", 1486]
+   ]
+  },
+  {
+   "id": "12-check-list",
+   "titolo": "Check-list",
+   "pagine": "1501–1502",
+   "sezioni": [
+    ["check-list-manutenzione-programmata", "Manutenzione programmata", 1501],
+    ["check-list-consegna-al-cliente", "Consegna al cliente", 1502]
+   ]
+  }
+ ]
+}

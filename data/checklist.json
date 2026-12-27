@@ -1,0 +1,66 @@
+{
+ "voci": {
+  "Tagliando": [
+   "Olio motore nuovo",
+   "Filtro olio nuovo",
+   "Rondella tappo scarico nuova",
+   "Pulizia/sostituzione filtro aria",
+   "Candele nuove",
+   "Controllo liquido refrigerante",
+   "Controllo gioco catena e lubrificazione",
+   "Controllo serraggio viti critiche"
+  ],
+  "Freni": [
+   "Pastiglie anteriori nuove",
+   "Pastiglie posteriori nuove",
+   "Rondelle banjo in rame nuove",
+   "Spurgo/sostituzione fluido freni",
+   "Pulizia pistoncini"
+  ],
+  "Trasmissione": [
+   "Catena nuova",
+   "Pignone nuovo",
+   "Corona nuova",
+   "Frenafiletti applicato",
+   "Dadi corona/pignone sostituiti"
+  ],
+  "Sospensioni": [
+   "Olio forcella nuovo",
+   "Paraoli e parapolvere nuovi",
+   "Controllo tenuta ammortizzatore",
+   "Ingrassaggio leveraggi",
+   "Regolazioni annotate"
+  ],
+  "Motore/Valvole": [
+   "Controllo gioco valvole",
+   "Registrazione gioco valvole",
+   "Candele nuove",
+   "Controllo lamelle aria secondaria",
+   "Guarnizioni coperchi teste nuove"
+  ],
+  "Pneumatici": [
+   "Pneumatico anteriore nuovo",
+   "Pneumatico posteriore nuovo",
+   "Equilibratura",
+   "Controllo pressioni",
+   "Controllo cuscinetti ruota"
+  ],
+  "Altro": []
+ },
+ "scadenze": [
+  {
+   "nome": "Prossimo cambio olio",
+   "tipo": "Tagliando",
+   "voce": "Olio motore nuovo",
+   "ogniMesi": 12,
+   "ogniKm": 12000
+  },
+  {
+   "nome": "Prossimo Desmo Service",
+   "tipo": "Motore/Valvole",
+   "voce": "Controllo gioco valvole",
+   "ogniMesi": 0,
+   "ogniKm": 24000
+  }
+ ]
+}
