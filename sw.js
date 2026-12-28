@@ -1,5 +1,5 @@
 // Uso senza rete: prima prova la rete, poi la copia salvata. Aggiorna VERSIONE se cambi l'elenco dei file.
-const VERSIONE = 'sfv4-7';
+const VERSIONE = 'sfv4-8';
 const BASE = ['./', './index.html', './manifest.json', './css/tema.css', './css/layout.css', './css/stampa.css', './js/tema.js', './js/app.js', './js/util.js', './js/stato.js', './js/cripto.js', './js/db.js', './js/contenuti.js', './js/sblocco.js', './js/menu.js', './js/ricerca.js', './js/manuale.js', './js/coppie.js', './js/lightbox.js', './js/registro.js', './js/backup.js', './js/github-sync.js', './js/dati.js', './data/indice.json', './data/checklist.json', './img/icona.svg', './img/font/inter-latin.woff2'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())); });
