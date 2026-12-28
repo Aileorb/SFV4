@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <rect width="512" height="512" fill="#000"/>
-<g transform="translate(256 301) scale(1.12)" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round">
-<path d="M10 -26 78 -72 188 -108 179 -64 90 -32 10 28Z"/>
-<g transform="scale(-1 1)"><path d="M10 -26 78 -72 188 -108 179 -64 90 -32 10 28Z"/></g>
+<g transform="translate(256 297) scale(1.12)" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round">
+<path d="M0 -20 78 -72 188 -108 179 -64 90 -32 0 34 -90 -32 -179 -64 -188 -108 -78 -72Z"/>
 </g>
 </svg>
