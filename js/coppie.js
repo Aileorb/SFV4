@@ -5,7 +5,7 @@ import { stato } from './stato.js';
 import { conSblocco } from './sblocco.js';
 
 export const UNITA = [['Nm', 1, null], ['kgf·m', 0.101972, 2], ['ft·lb', 0.737562, 1]];
-const ETICHETTE = { man: 'Manuale', std: 'Standard / Da verificare', nd: 'Da verificare', dis: 'Valori discordanti', sp: 'Solo SP' };
+const ETICHETTE = { man: 'Manuale', std: 'Standard / Da verificare', nd: 'Da verificare', dis: 'Valori discordanti', sp: 'Solo SP', pan: 'Panigale V4 / Da verificare' };
 
 // Converte ogni numero del testo ("18, poi 55", "3–3.5 + 90°"), lasciando stare i gradi.
 export function converti(testo) {
@@ -21,7 +21,7 @@ export function badge(c, soloSp, conFiletto = true) {
   return `<div class="badge ${s}"><b>${esc(valore(c))}</b><span><i>${ETICHETTE[s]}</i>${uniti(sotto)}</span></div>`;
 }
 
-const FILTRI = { Tutte: () => true, Manuale: c => c.stato === 'man' && !c.sp, 'Da verificare': c => c.stato === 'std' || c.stato === 'nd', Discordanti: c => c.stato === 'dis', 'Solo SP': c => c.sp };
+const FILTRI = { Tutte: () => true, Manuale: c => c.stato === 'man' && !c.sp, 'Da verificare': c => ['std', 'nd', 'pan'].includes(c.stato), Discordanti: c => c.stato === 'dis', 'Solo SP': c => c.sp };
 const scelta = { testo: '', gruppo: 'Tutti', filtro: 'Tutte' };
 export const filtraPer = testo => Object.assign(scelta, { testo, gruppo: 'Tutti', filtro: 'Tutte' });
 export const testoCoppia = c => [c.vite, c.filetto, c.gruppo, c.insieme, c.nota].join(' ');
@@ -50,7 +50,7 @@ export async function mostraCoppie(main) {
       const righe = coppie.filter(c => (scelta.gruppo === 'Tutti' || c.gruppo === scelta.gruppo) && FILTRI[scelta.filtro](c) && contiene(testoCoppia(c), p));
       $('#conta').textContent = righe.length ? `${plurale(righe.length, 'coppia', 'coppie')} su ${coppie.length}` : 'Nessuna coppia trovata: togli un filtro o prova un altro termine.';
       $('.coppie').hidden = !righe.length;
-      $('.coppie tbody').innerHTML = righe.map(c => `<tr><th scope="row">${esc(c.vite)}${c.asterisco ? ' *' : ''}<small>${esc(c.insieme)} · p. ${esc(c.pagina)}${c.quantita ? ` · q.tà ${esc(c.quantita)}` : ''}</small></th><td>${esc(c.filetto)}</td><td>${badge(c, c.sp, false)}</td><td>${uniti(c.nota)}</td></tr>`).join('');
+      $('.coppie tbody').innerHTML = righe.map(c => `<tr><th scope="row">${esc(c.vite)}${c.asterisco ? ' *' : ''}<small>${esc(c.insieme)} · ${c.stato === 'pan' ? 'Panigale ' : ''}p. ${esc(c.pagina)}${c.quantita ? ` · q.tà ${esc(c.quantita)}` : ''}</small></th><td>${esc(c.filetto)}</td><td>${badge(c, c.sp, false)}</td><td>${uniti(c.nota)}</td></tr>`).join('');
     };
     campo.addEventListener('input', () => { scelta.testo = campo.value; disegna(); });
     main.firstElementChild.addEventListener('click', e => {

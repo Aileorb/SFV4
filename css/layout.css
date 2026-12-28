@@ -219,3 +219,4 @@ code { font-size: .92em; overflow-wrap: anywhere; }
 @media (min-width: 521px) and (max-width: 1100px) { .passo:has(.tab-scorri) .figure { padding-left: 40px; } }
 .vicine span { min-width: 0; hyphens: auto; }
 @media (max-width: 420px) { .vicine a { font-size: 15px; padding: 12px 10px; gap: 5px; } }
+.nota-modello.pan { box-shadow: inset 0 0 0 2px var(--giallo); }

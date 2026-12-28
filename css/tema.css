@@ -66,7 +66,7 @@ input[type=checkbox].interruttore:checked::before { left: 24px; top: 2px; width:
 .badge span { font-size: 14px; line-height: 1.3; font-weight: 500; letter-spacing: 0; flex: 1 1 auto; }
 .badge i { font-style: normal; font-weight: 700; display: block; }
 .badge.man { background: var(--verde); color: #fff; }
-.badge.std, .badge.nd { background: var(--giallo); color: #1c1400; }
+.badge.std, .badge.nd, .badge.pan { background: var(--giallo); color: #1c1400; }
 .badge.dis { background: #fff; color: #a3150c; box-shadow: inset 0 0 0 2px #d92d20; }
 .badge.sp { background: #55555a; color: #fff; }
 

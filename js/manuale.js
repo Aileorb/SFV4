@@ -65,14 +65,15 @@ export async function mostraSezione(main, id) {
     const s = cap.sezioni.find(x => x.id === id);
     if (!s) throw new Error('Questa sezione è nell\'indice ma non nel capitolo cifrato: ricarica il file aggiornato.');
     const figure = [], aggiungi = f => { figure.push({ src: immagine(f.file, file), titolo: `${s.titolo}, figura p. ${f.pagina}`, etichetta: `p. ${f.pagina}`, atteso: `./img/${f.file}`, nota: f.nota }); return figure.length - 1; };
-    const sp = !!s.modello?.sp;
+    const sp = !!s.modello?.sp, pan = !!s.modello?.pan;
     main.innerHTML = `<article class="pagina" data-pagina="${esc(cap.id)}">
-      <header class="intestazione"><p class="tenue piccolo">${esc(cap.titolo)} · manuale pp. ${uniti(s.pagine)}</p><h1>${esc(s.titolo)}</h1>
+      <header class="intestazione"><p class="tenue piccolo">${esc(cap.titolo)} · ${esc(cap.manuale || 'manuale')} pp. ${uniti(s.pagine)}</p><h1>${esc(s.titolo)}</h1>
         ${s.fatti.length ? `<div class="riga">${s.fatti.map(f => `<span class="fatto">${uniti(f)}</span>`).join('')}</div>` : ''}
         <div class="riga">${registra(s.tipo, s.titolo)}</div>
         ${s.gruppi.length > 1 ? `<div class="riga scorri" role="group" aria-label="Indice della sezione"><span class="tenue">Vai a</span>${s.gruppi.map((g, i) => `<button class="chip" data-vai="${i}">${esc(g.titolo)}</button>`).join('')}</div>` : ''}
       </header>
-      <p class="nota-modello ${sp ? 'sp' : ''}"><strong>${sp ? 'Solo SP.' : 'Manuale della SP 2022.'}</strong> ${uniti(s.modello?.testo || 'Prima di usare questi valori sulla tua V4 2023, confrontali con la documentazione del tuo anno modello.')}</p>
+      ${indice.perV4?.[id] ? `<p class="nota-modello pan"><strong>Per la tua V4:</strong> ${indice.perV4[id].map(voce).filter(Boolean).map(x => `<a href="#/m/${x.id}">${esc(x.titolo)}</a>`).join(', ')}.</p>` : ''}
+      <p class="nota-modello ${sp ? 'sp' : pan ? 'pan' : ''}"><strong>${sp ? 'Solo SP.' : pan ? 'Dalla Panigale V4 2018.' : 'Manuale della SP 2022.'}</strong> ${uniti(s.modello?.testo || 'Prima di usare questi valori sulla tua V4 2023, confrontali con la documentazione del tuo anno modello.')}</p>
       ${s.avvisi.length ? `<div class="avvisi">${s.avvisi.map(avviso).join('')}</div>` : ''}
       ${s.gruppi.map((g, i) => `<section class="intestazione" data-gruppo="${i}"><h2>${uniti(g.titolo)}</h2><ol class="gruppo">${g.passi.map((p, n) => passo(p, n + 1, sp, f => { const k = aggiungi(f); return htmlFigura(figure[k], k); })).join('')}</ol></section>`).join('')}
       ${s.tavola ? (() => { const k = aggiungi(s.tavola); return `<button class="tavola" data-figura="${k}" aria-label="Apri lo schema elettrico a schermo intero"><img src="${esc(figure[k].src)}" alt="Schema elettrico" data-ripiego="File atteso: ${esc(figure[k].atteso)}"></button><div class="riga"><button class="btn pieno" data-figura="${k}">Apri e ingrandisci</button></div>`; })() : ''}

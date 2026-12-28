@@ -1,6 +1,7 @@
 {
  "moto": "Ducati Streetfighter V4 2023",
  "manuale": "Streetfighter V4 SP 2022 (1502 pagine)",
+ "perV4": { "frizione-secco": ["frizione-olio", "frizione-olio-controllo", "frizione-olio-rimontaggio"], "coperchio-frizione": ["coperchio-olio"], "forcella": ["showa"], "forcella-revisione": ["showa"], "ammortizzatore": ["sachs"], "ammo-post": ["sachs"], "batteria": ["batteria-piombo"], "forcellone": ["coppie-confronto"], "comando-cambio": ["coppie-confronto"], "comando-freno-post": ["coppie-confronto"] },
  "sale": "fe3083d440096d7dbd829caf22742e67",
  "capitoli": [
   {
@@ -255,6 +256,24 @@
    "sezioni": [
     ["check-manutenzione", "Manutenzione programmata", 1501],
     ["check-consegna", "Consegna al cliente", 1502]
+   ]
+  },
+  {
+   "id": "13-v4-base",
+   "titolo": "V4 base, da Panigale V4",
+   "pagine": "102–1256",
+   "manuale": "Panigale V4 2018",
+   "file": "13-v4-base",
+   "sezioni": [
+    ["v4-differenze", "V4 base: cosa cambia", 624],
+    ["frizione-olio", "Frizione in bagno d'olio: smontaggio", 1128],
+    ["frizione-olio-controllo", "Frizione in bagno d'olio: controllo", 102],
+    ["frizione-olio-rimontaggio", "Frizione in bagno d'olio: rimontaggio", 825],
+    ["coperchio-olio", "Coperchio frizione: versione in bagno d'olio", 128],
+    ["showa", "Forcella Showa BPF", 624],
+    ["sachs", "Ammortizzatore Sachs", 742],
+    ["batteria-piombo", "Batteria al piombo", 774],
+    ["coppie-confronto", "Coppie dubbie: confronto", 583]
    ]
   }
  ]
