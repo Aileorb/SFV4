@@ -5,17 +5,20 @@ import { sbloccato, blocca, indice } from './contenuti.js';
 import * as db from './db.js';
 import { creaBackup, leggiBackup, applicaBackup } from './backup.js';
 import * as gh from './github-sync.js';
+import { statoOffline, scaricaTutto } from './offline.js';
 
 const quando = d => d ? new Date(d).toLocaleString('it-IT', { dateStyle: 'medium', timeStyle: 'short' }) : 'mai';
 
 export async function mostraDati(main) {
   const [lista, nFoto, ultimo, conf, copia] = await Promise.all([db.interventi(), db.contaFoto(), db.leggi('ultimoBackup'), gh.configurazione(), db.leggi('ultimaCopia')]);
   const spazio = await navigator.storage?.estimate?.().catch(() => null), fisso = await navigator.storage?.persisted?.().catch(() => false);
+  const off = await statoOffline().catch(() => null);
   main.innerHTML = `<div class="pagina"><h1>Dati e backup</h1><div class="due">
     <section class="scheda"><h2>Archivio su questo dispositivo</h2><p class="grosso">${plurale(lista.length, 'intervento', 'interventi')}, ${nFoto} foto</p><p class="tenue">Interventi e foto restano nel browser: nel repository pubblico non finisce nulla.${spazio?.usage ? ` Spazio usato: ${migliaia(Math.max(1, Math.round(spazio.usage / 1e6)))} MB.` : ''}</p>${fisso ? '' : '<p class="tenue piccolo">Il browser può cancellare l\'archivio se resti a lungo senza aprire l\'app. Aggiungila alla schermata Home e fai un backup ogni tanto.</p>'}</section>
     <section class="scheda"><h2>Backup in un file</h2><p>Un solo file JSON con interventi e foto.</p><p class="tenue piccolo">Ultimo backup: ${esc(quando(ultimo))}</p><div class="riga"><button class="btn pieno" id="esporta">Esporta backup</button><label class="btn">Importa backup<input class="nascosto-visivo" type="file" accept=".json,application/json" id="importa"></label></div></section></div>
     <section class="scheda"><label class="riga divisa interr"><span><strong class="titolo-interr">Copia su GitHub privato</strong><span class="tenue">Facoltativa, spenta finché non la attivi</span></span><input class="interruttore" type="checkbox" id="gh" ${conf ? 'checked' : ''}></label><div id="gh-corpo"></div></section>
     <section class="scheda"><h2>Contenuti del manuale</h2><p>${sbloccato() ? 'Manuale sbloccato su questo dispositivo.' : 'Manuale bloccato: apri una sezione e inserisci la password.'} Testi, figure e coppie sono cifrati nel repository.</p><p class="tenue piccolo">Fonte: ${esc(indice.manuale)}</p><div class="riga">${sbloccato() ? '<button class="btn" id="blocca">Blocca su questo dispositivo</button>' : '<a class="btn" href="#/coppie">Sblocca</a>'}<a class="btn" href="./strumenti/cifra.html">Aggiungi o aggiorna un capitolo</a></div></section>
+    ${off ? `<section class="scheda"><h2>Uso offline</h2><p id="off-stato" role="status">${off.salvati === off.totale ? 'Tutto il manuale è su questo dispositivo.' : `${off.salvati} capitoli su ${off.totale} sono su questo dispositivo.`}</p><p class="tenue">Scarica circa 50 MB: meglio con il Wi-Fi. Ripetilo dopo aver aggiornato i capitoli.${sbloccato() ? '' : ' Inserisci anche la password una volta, aprendo una sezione.'}</p><div class="riga"><button class="btn pieno" id="scarica-tutto">${off.salvati === off.totale ? 'Aggiorna i capitoli' : 'Scarica tutto'}</button></div></section>` : ''}
     <section class="scheda"><h2>Preferenze</h2><div class="riga divisa"><span>Contatore dei nuovi interventi</span><div class="segmenti" role="group" aria-label="Contatore"><button class="chip" data-cont="km" aria-pressed="${stato.contatore === 'km'}">Chilometri</button><button class="chip" data-cont="h" aria-pressed="${stato.contatore === 'h'}">Ore motore</button></div></div></section></div>`;
   const rifai = () => mostraDati(main);
 
@@ -32,6 +35,14 @@ export async function mostraDati(main) {
     avviso(n ? `${plurale(n, 'intervento importato', 'interventi importati')}.` : 'Era già tutto aggiornato.'); rifai();
   };
   $('#importa').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (f) try { await importa(await f.text()); } catch (x) { avviso(x.message); } });
+  $('#scarica-tutto')?.addEventListener('click', async e => {
+    const b = e.currentTarget; b.disabled = true;
+    try {
+      const no = await scaricaTutto((n, t, nome) => { const p = $('#off-stato'); if (p) p.textContent = `Scarico ${n} di ${t}: ${nome}`; });
+      avviso(no.length ? `Non scaricati: ${no.join(', ')}. Controlla la rete e riprova.` : 'Manuale pronto per l\'uso offline.');
+    } catch (x) { avviso(x.message); }
+    if (b.isConnected) rifai();
+  });
   $('#blocca')?.addEventListener('click', async () => { await blocca(); avviso('Manuale bloccato su questo dispositivo.'); rifai(); });
   main.firstElementChild.addEventListener('click', e => { const c = e.target.closest('[data-cont]')?.dataset.cont; if (c) { impostaContatore(c); rifai(); } });
 
